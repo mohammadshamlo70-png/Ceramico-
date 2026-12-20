@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramico | فروشگاه ظروف سرامیکی دست‌ساز</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Italic for Brand) & Vazirmatn (Persian UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600;1,700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        beige: '#F5EDE4',
+                        'beige-dark': '#EAE0D5',
+                        rose: '#E8B4B8',
+                        'rose-light': '#F6E4E5',
+                        'rose-dark': '#D49499',
+                        lavender: '#E6E0F0',
+                        cocoa: '#3E322D',
+                        'cocoa-light': '#6E5D55',
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -10px rgba(62, 50, 45, 0.07)',
+                        hover: '0 20px 40px -12px rgba(232, 180, 184, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #3E322D;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .brand-font {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8B4B8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D49499;
+        }
+        .glass-header {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Soft floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+        /* Slide over transition */
+        .drawer-transition {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-light selection:text-cocoa">
+
+    <!-- 1. Top Announcement Bar -->
+    <div class="bg-rose-light/80 text-cocoa text-xs sm:text-sm py-2.5 px-4 text-center font-medium border-b border-rose/20">
+        <span class="inline-flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-rose-dark"></i>
+            ارسال رایگان و بسته‌بندی هدیه شیک برای خریدهای بالای ۱ میلیون تومان
+            <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-dark fill-rose-dark"></i>
+        </span>
+    </div>
+
+    <!-- 2. Header & Navigation -->
+    <header class="glass-header sticky top-0 z-40 border-b border-beige-dark/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-full hover:bg-beige text-cocoa transition" aria-label="منو">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Logo (Ceramico in Playfair Display Italic) -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="brand-font text-3xl sm:text-4xl font-semibold tracking-wide text-cocoa group-hover:text-rose-dark transition-colors">
+                        Ceramico
+                    </span>
+                    <span class="w-2 h-2 rounded-full bg-rose mt-3 inline-block"></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-cocoa-light">
+                    <a href="#hero" class="hover:text-cocoa hover:underline decoration-rose decoration-2 underline-offset-8 transition">صفحه اصلی</a>
+                    <a href="#products" onclick="filterProducts('mug')" class="hover:text-cocoa hover:underline decoration-rose decoration-2 underline-offset-8 transition">ماگ و فنجان</a>
+                    <a href="#products" onclick="filterProducts('plate')" class="hover:text-cocoa hover:underline decoration-rose decoration-2 underline-offset-8 transition">بشقاب و کاسه</a>
+                    <a href="#products" onclick="filterProducts('set')" class="hover:text-cocoa hover:underline decoration-rose decoration-2 underline-offset-8 transition">ست پذیرایی</a>
+                    <a href="#products" onclick="filterProducts('decor')" class="hover:text-cocoa hover:underline decoration-rose decoration-2 underline-offset-8 transition">گلدان و دکوری</a>
+                    <a href="#features" class="hover:text-cocoa hover:underline decoration-rose decoration-2 underline-offset-8 transition">درباره ما</a>
+                </nav>
+
+                <!-- Header Actions (Search & Cart) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Search Toggle -->
+                    <button id="searchToggleBtn" class="p-2.5 rounded-full hover:bg-beige text-cocoa transition" aria-label="جستجو">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button id="cartToggleBtn" class="relative p-2.5 rounded-full bg-beige/70 hover:bg-rose-light text-cocoa transition flex items-center gap-2 px-3 sm:px-4" aria-label="سبد خرید">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline text-sm font-medium">سبد خرید</span>
+                        <span id="cartCountBadge" class="absolute -top-1 -right-1 sm:static bg-rose-dark text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Live Search Bar -->
+        <div id="searchBar" class="hidden border-t border-beige-dark/60 bg-cream/95 px-4 py-3">
+            <div class="max-w-2xl mx-auto relative flex items-center">
+                <i data-lucide="search" class="w-5 h-5 text-cocoa-light absolute right-4"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="دنبال چه ظرف سرامیکی‌ای هستی؟ (مثلاً: ماگ پاپیونی، گل‌بابونه...)" 
+                    class="w-full bg-beige/50 border border-beige-dark rounded-full py-2.5 pr-12 pl-10 text-sm focus:outline-none focus:border-rose focus:ring-2 focus:ring-rose/20 transition"
+                >
+                <button id="closeSearchBtn" class="absolute left-3 p-1 text-cocoa-light hover:text-cocoa">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-beige-dark/60 bg-cream px-4 py-4 space-y-3 shadow-lg">
+            <a href="#hero" class="block py-2 px-3 rounded-xl hover:bg-beige text-sm font-medium">صفحه اصلی</a>
+            <a href="#products" onclick="filterProducts('mug'); toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-beige text-sm font-medium">ماگ و فنجان</a>
+            <a href="#products" onclick="filterProducts('plate'); toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-beige text-sm font-medium">بشقاب و کاسه</a>
+            <a href="#products" onclick="filterProducts('set'); toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-beige text-sm font-medium">ست پذیرایی</a>
+            <a href="#products" onclick="filterProducts('decor'); toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-beige text-sm font-medium">گلدان و دکوری</a>
+            <a href="#features" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-beige text-sm font-medium">درباره ما</a>
+        </div>
+    </header>
+
+    <!-- 3. Hero Section -->
+    <section id="hero" class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
+        <!-- Decorative Pastel Blobs -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-rose-light/60 blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-lavender/60 blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="text-center lg:text-right space-y-6 order-2 lg:order-1">
+                    <span class="inline-flex items-center gap-2 bg-beige px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-cocoa-light border border-beige-dark">
+                        <i data-lucide="flower-2" class="w-4 h-4 text-rose-dark"></i>
+                        کالکشن بهار و تابستان دست‌ساز
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-cocoa">
+                        ظرافت و رنگ در <br class="hidden sm:block">
+                        <span class="text-rose-dark relative inline-block mt-2">
+                            میزهای روزمره‌ات
+                            <svg class="absolute -bottom-2 left-0 w-full h-3 text-rose/40" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10C45 2 155 2 198 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="text-cocoa-light text-sm sm:text-base leading-relaxed max-w-lg mx-auto lg:mx-0">
+                        هر ظرف در <span class="brand-font text-lg text-cocoa font-semibold">Ceramico</span> با عشق، لعاب‌های پاستلی امن و فرم‌های فانتزی دست‌ساز شده تا لحظه‌های چای و قهوه و مهمانی‌هات رو خاص‌تر کنه.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-cocoa text-cream font-medium text-sm shadow-soft hover:bg-rose-dark hover:shadow-hover transition-all duration-300 flex items-center justify-center gap-2">
+                            مشاهده کالکشن جدید
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#features" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/80 border border-beige-dark text-cocoa font-medium text-sm hover:bg-beige transition-all duration-300">
+                            داستان برند ما
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase -->
+                <div class="relative order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-full max-w-md lg:max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-soft border-8 border-white animate-float">
+                        <img 
+                            src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=80" 
+                            alt="ظروف سرامیکی دست‌ساز پاستلی Ceramico" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/600x750/F5EDE4/3E322D?text=Ceramico+Art'"
+                        >
+                        <!-- Soft Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-cocoa/30 via-transparent to-transparent"></div>
+                        
+                        <!-- Floating Mini Card -->
+                        <div class="absolute bottom-5 right-5 left-5 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-soft flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-cocoa-light">ست پیشنهادی هفته</p>
+                                <p class="text-sm font-bold text-cocoa">فنجان و نعلبکی خال‌خالی</p>
+                            </div>
+                            <span class="bg-rose-light text-rose-dark text-xs font-bold px-3 py-1 rounded-full">
+                                موجودی محدود
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Quick Categories Row -->
+    <section class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            <button onclick="filterProducts('mug')" class="group flex flex-col items-center p-4 bg-white rounded-3xl border border-beige-dark/60 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-light/70 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <i data-lucide="coffee" class="w-7 h-7 sm:w-8 sm:h-8 text-rose-dark"></i>
+                </div>
+                <span class="text-sm font-bold text-cocoa">ماگ‌های پاپیونی</span>
+                <span class="text-xs text-cocoa-light mt-0.5">فانتزی و دست‌ساز</span>
+            </button>
+
+            <button onclick="filterProducts('plate')" class="group flex flex-col items-center p-4 bg-white rounded-3xl border border-beige-dark/60 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-lavender/70 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <i data-lucide="flower" class="w-7 h-7 sm:w-8 sm:h-8 text-cocoa-light"></i>
+                </div>
+                <span class="text-sm font-bold text-cocoa">بشقاب‌های گل‌گلی</span>
+                <span class="text-xs text-cocoa-light mt-0.5">دالبری و بهاری</span>
+            </button>
+
+            <button onclick="filterProducts('set')" class="group flex flex-col items-center p-4 bg-white rounded-3xl border border-beige-dark/60 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-beige flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <i data-lucide="sparkles" class="w-7 h-7 sm:w-8 sm:h-8 text-cocoa-light"></i>
+                </div>
+                <span class="text-sm font-bold text-cocoa">ست‌های صبحانه</span>
+                <span class="text-xs text-cocoa-light mt-0.5">هماهنگ و دلبر</span>
+            </button>
+
+            <button onclick="filterProducts('decor')" class="group flex flex-col items-center p-4 bg-white rounded-3xl border border-beige-dark/60 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-light/50 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <i data-lucide="sun" class="w-7 h-7 sm:w-8 sm:h-8 text-rose-dark"></i>
+                </div>
+                <span class="text-sm font-bold text-cocoa">گلدان‌های مینیمال</span>
+                <span class="text-xs text-cocoa-light mt-0.5">دکوری و آرامش‌بخش</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. Products Section with Filtering -->
+    <section id="products" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa flex items-center gap-2">
+                    محصولات پرطرفدار
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose"></span>
+                </h2>
+                <p class="text-sm text-cocoa-light mt-2">هر کدوم از این کارها به تعداد محدود و با دست نقاشی و لعاب‌کاری شدن</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="filterButtons" class="flex flex-wrap gap-2">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cocoa text-cream transition">همه</button>
+                <button data-filter="mug" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-beige text-cocoa-light hover:bg-rose-light hover:text-cocoa transition">ماگ و فنجان</button>
+                <button data-filter="plate" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-beige text-cocoa-light hover:bg-rose-light hover:text-cocoa transition">بشقاب و کاسه</button>
+                <button data-filter="set" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-beige text-cocoa-light hover:bg-rose-light hover:text-cocoa transition">ست پذیرایی</button>
+                <button data-filter="decor" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-beige text-cocoa-light hover:bg-rose-light hover:text-cocoa transition">دکوری</button>
+            </div>
+        </div>
+
+        <!-- Products Grid (Populated via JS) -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- JS injects cards here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-beige/40 rounded-3xl border border-dashed border-beige-dark">
+            <i data-lucide="search-x" class="w-12 h-12 text-rose-dark mx-auto mb-3 opacity-80"></i>
+            <p class="text-cocoa font-medium">متأسفانه محصولی با این مشخصات پیدا نکردیم!</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-rose-light text-cocoa text-sm font-medium hover:bg-rose transition">نمایش همه محصولات</button>
+        </div>
+    </section>
+
+    <!-- 6. Brand Features Banner -->
+    <section id="features" class="py-12 bg-beige/50 border-y border-beige-dark/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-cream p-6 rounded-3xl border border-beige-dark/50 shadow-soft flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-light flex items-center justify-center shrink-0">
+                        <i data-lucide="hand-heart" class="w-6 h-6 text-rose-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-cocoa text-base mb-1">دست‌ساز و باکیفیت</h3>
+                        <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed">تمام ظروف در دمای بالای ۱۲۰۰ درجه پخته می‌شن تا مقاومت و ظرافت بی‌نظیری داشته باشن.</p>
+                    </div>
+                </div>
+
+                <div class="bg-cream p-6 rounded-3xl border border-beige-dark/50 shadow-soft flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-lavender flex items-center justify-center shrink-0">
+                        <i data-lucide="gift" class="w-6 h-6 text-cocoa-light"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-cocoa text-base mb-1">بسته‌بندی هدیه شیک و ضدضربه</h3>
+                        <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed">هر سفارش با کاغذ پوستی گل‌دار، روبان ساتن و ضمانت سلامت کامل به دستت می‌رسه.</p>
+                    </div>
+                </div>
+
+                <div class="bg-cream p-6 rounded-3xl border border-beige-dark/50 shadow-soft flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-beige flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-cocoa-light"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-cocoa text-base mb-1">رنگ‌های لعاب ایمن و بدون سرب</h3>
+                        <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed">استفاده از رنگ‌های استاندارد خوراکی؛ کاملاً ایمن برای نوشیدنی داغ و شستشو.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Customer Testimonials -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12">
+            <span class="text-rose-dark text-sm font-semibold">از زبان همراهان ما</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-1">حسِ خوبِ مشتری‌های <span class="brand-font font-semibold">Ceramico</span></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-3xl border border-beige-dark/60 shadow-soft">
+                <div class="flex gap-1 text-rose-dark mb-3">
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                </div>
+                <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                    «ماگ پاپیون صورتی رو برای خودم گرفتم، انقدر ظریف و دلبریه که هر صبح قهوه‌م رو با ذوق توش می‌خورم! بسته‌بندیش هم عین یه کادوی خاص بود.»
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-rose-light flex items-center justify-center text-rose-dark font-bold text-sm">س</div>
+                    <div>
+                        <p class="text-sm font-bold text-cocoa">سارا رضایی</p>
+                        <p class="text-xs text-cocoa-light">تهران</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-beige-dark/60 shadow-soft">
+                <div class="flex gap-1 text-rose-dark mb-3">
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                </div>
+                <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                    «بشقاب‌های دالبری یاسی توی عکس قشنگ بود اما از نزدیک بی‌نظیرتره! لعابش خیلی تمیزه و بدون هیچ لک و حبابی به دستم رسید.»
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-lavender flex items-center justify-center text-cocoa-light font-bold text-sm">ن</div>
+                    <div>
+                        <p class="text-sm font-bold text-cocoa">نگار محمدی</p>
+                        <p class="text-xs text-cocoa-light">اصفهان</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-beige-dark/60 shadow-soft">
+                <div class="flex gap-1 text-rose-dark mb-3">
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-rose-dark"></i>
+                </div>
+                <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                    «برای تولد دوستم ست فنجان و نعلبکی خال‌خالی رو سفارش دادم. ارسال سریع بود و از اینکه انقدر باسلیقه پیچیده شده بود خیلی خوشحال شد.»
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-beige flex items-center justify-center text-cocoa-light font-bold text-sm">م</div>
+                    <div>
+                        <p class="text-sm font-bold text-cocoa">مهسا کریمی</p>
+                        <p class="text-xs text-cocoa-light">شیراز</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Newsletter / Club Section -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto mb-12">
+        <div class="bg-gradient-to-l from-rose-light via-beige to-lavender/60 rounded-[2.5rem] p-8 sm:p-12 text-center border border-white shadow-soft">
+            <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mb-3">عضو باشگاه مشتریان <span class="brand-font font-semibold">Ceramico</span> شو!</h2>
+            <p class="text-sm sm:text-base text-cocoa-light max-w-md mx-auto mb-6">
+                با عضویت در خبرنامه، اولین نفری باش که از کالکشن‌های محدود باخبر می‌شه و کد تخفیف <span class="font-bold text-rose-dark">۱۵ درصدی</span> اولین خریدت رو هدیه بگیر.
+            </p>
+            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input 
+                    type="email" 
+                    id="newsletterEmail"
+                    required
+                    placeholder="ایمیلت رو اینجا وارد کن..." 
+                    class="flex-1 bg-white/90 border border-beige-dark rounded-full px-5 py-3 text-sm focus:outline-none focus:border-rose"
+                >
+                <button type="submit" class="px-6 py-3 rounded-full bg-cocoa text-cream text-sm font-medium hover:bg-rose-dark transition shadow-sm">
+                    دریافت کد تخفیف
+                </button>
+            </form>
+            <p id="newsletterSuccess" class="hidden mt-4 text-sm font-bold text-rose-dark bg-white/70 inline-block px-4 py-1.5 rounded-full">
+                مبارکه! کد تخفیف اولین خرید تو: <span class="tracking-widest font-sans">CERAMICO15</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-beige/70 border-t border-beige-dark pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-2 space-y-3">
+                    <span class="brand-font text-4xl font-semibold text-cocoa">Ceramico</span>
+                    <p class="text-sm text-cocoa-light max-w-sm leading-relaxed">
+                        کارگاه کوچک سرامیک‌سازی با عشق به رنگ‌های پاستلی و طراحی‌های دخترانه و فانتزی. همه آثار با دست ساخته و با نهایت دقت ارسال می‌شوند.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-cocoa hover:bg-rose-light hover:text-rose-dark transition shadow-sm" aria-label="اینستاگرام">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-cocoa hover:bg-rose-light hover:text-rose-dark transition shadow-sm" aria-label="تلگرام">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-cocoa hover:bg-rose-light hover:text-rose-dark transition shadow-sm" aria-label="تلفن">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-cocoa mb-4 text-sm">دسترسی سریع</h4>
+                    <ul class="space-y-2.5 text-sm text-cocoa-light">
+                        <li><a href="#products" class="hover:text-rose-dark transition">همه محصولات</a></li>
+                        <li><a href="#features" class="hover:text-rose-dark transition">راهنمای نگهداری ظروف</a></li>
+                        <li><a href="#" class="hover:text-rose-dark transition">شرایط ارسال و بسته‌بندی</a></li>
+                        <li><a href="#" class="hover:text-rose-dark transition">سفارش‌های هدیه و سازمانی</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-cocoa mb-4 text-sm">ارتباط با ما</h4>
+                    <ul class="space-y-2.5 text-sm text-cocoa-light">
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-rose-dark"></i> hello@ceramico.ir</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-rose-dark"></i> ۰۲۱-۸۸۰۰۱۲۳۴</li>
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-rose-dark"></i> تهران، خیابان فرشته (فروش آنلاین)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-beige-dark pt-6 text-center text-xs text-cocoa-light">
+                © ۱۴۰۵ تمامی حقوق برای فروشگاه <span class="brand-font text-sm font-semibold text-cocoa">Ceramico</span> محفوظ است.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-cocoa/30 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform -translate-x-full drawer-transition flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-beige-dark flex items-center justify-between bg-beige/40">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-rose-dark"></i>
+                <h3 class="font-bold text-cocoa">سبد خرید تو</h3>
+                <span id="drawerCartCount" class="text-xs bg-rose-light text-rose-dark px-2 py-0.5 rounded-full font-bold">0</span>
+            </div>
+            <button id="closeCartBtn" class="p-2 rounded-full hover:bg-beige text-cocoa transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- JS populates cart items here -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-5 border-t border-beige-dark bg-white space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-cocoa-light">هزینه ارسال:</span>
+                <span id="shippingFeeText" class="font-medium text-cocoa">رایگان بالای ۱ میلیون تومان</span>
+            </div>
+            <div class="flex items-center justify-between text-base font-bold text-cocoa">
+                <span>جمع کل قابل پرداخت:</span>
+                <span id="cartTotalText" class="text-rose-dark">۰ تومان</span>
+            </div>
+            <button id="checkoutBtn" class="w-full py-3.5 rounded-full bg-cocoa text-cream font-medium text-sm hover:bg-rose-dark transition shadow-soft flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                تکمیل و ثبت سفارش
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 bg-cocoa/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cream rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-white relative animate-fadeIn">
+            <button id="closeModalBtn" class="absolute top-4 left-4 z-10 p-2 rounded-full bg-white/80 hover:bg-rose-light text-cocoa transition shadow-sm">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+                <!-- Modal Image -->
+                <div class="aspect-square sm:aspect-auto bg-beige">
+                    <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Modal Info -->
+                <div class="p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span id="modalBadge" class="inline-block text-[11px] font-bold bg-rose-light text-rose-dark px-3 py-1 rounded-full mb-2"></span>
+                        <h3 id="modalTitle" class="text-xl font-bold text-cocoa"></h3>
+                        <p id="modalPrice" class="text-lg font-bold text-rose-dark mt-1"></p>
+                        <p id="modalDesc" class="text-sm text-cocoa-light leading-relaxed mt-3"></p>
+
+                        <!-- Specs -->
+                        <div class="mt-4 pt-4 border-t border-beige-dark/60 space-y-2 text-xs text-cocoa-light">
+                            <div class="flex items-center justify-between">
+                                <span>ابعاد / حجم:</span>
+                                <span id="modalSize" class="font-medium text-cocoa"></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>ماشین ظرفشویی:</span>
+                                <span class="font-medium text-cocoa">بله، با برنامه ملایم</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>رنگ‌بندی موجود:</span>
+                                <div id="modalColors" class="flex gap-1.5">
+                                    <!-- Color dots -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="flex items-center bg-beige rounded-full px-2 py-1">
+                            <button id="modalQtyMinus" class="w-7 h-7 flex items-center justify-center text-cocoa hover:text-rose-dark font-bold">-</button>
+                            <span id="modalQtyVal" class="w-6 text-center text-sm font-bold">1</span>
+                            <button id="modalQtyPlus" class="w-7 h-7 flex items-center justify-center text-cocoa hover:text-rose-dark font-bold">+</button>
+                        </div>
+                        <button id="modalAddToCartBtn" class="flex-1 py-3 rounded-full bg-cocoa text-cream text-sm font-medium hover:bg-rose-dark transition shadow-soft">
+                            افزودن به سبد خرید
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-cocoa text-cream px-6 py-3 rounded-full shadow-xl text-sm font-medium z-[60] hidden flex items-center gap-2 transition-all">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-rose"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "ماگ سرامیکی پاپیون صورتی",
+                category: "mug",
+                price: 380000,
+                badge: "پرفروش",
+                image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80",
+                size: "۳۲۰ میلی‌لیتر",
+                desc: "ماگ دست‌ساز با لعاب کرم مات و دسته فانتزی پاپیونی به رنگ صورتی پودری. بهترین انتخاب برای قهوه و هات‌چاکلت‌های روزانه.",
+                colors: ["#E8B4B8", "#FDFBF7", "#E6E0F0"]
+            },
+            {
+                id: 2,
+                name: "بشقاب دسر دالبری یاسی",
+                category: "plate",
+                price: 320000,
+                badge: "جدید",
+                image: "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80",
+                size: "قطر ۲۰ سانتی‌متر",
+                desc: "بشقاب دسر با لبه‌های دالبری ظریف و رنگ یاسی پاستلی که میز عصرونه و عکس‌های کیک‌هات رو فوق‌العاده می‌کنه.",
+                colors: ["#E6E0F0", "#F6E4E5"]
+            },
+            {
+                id: 3,
+                name: "ست فنجان و نعلبکی خال‌خالی",
+                category: "set",
+                price: 690000,
+                badge: "موجودی محدود",
+                image: "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=600&q=80",
+                size: "فنجان ۲۰۰ میلی‌لیتر + نعلبکی",
+                desc: "ست دونفره یا تک‌نفره دلبر با نقاشی دستی خال‌خالی قهوه‌ای روی لعاب شیری. حس آرامش یک کافه دنج فرانسوی در خانه.",
+                colors: ["#F5EDE4", "#E8B4B8"]
+            },
+            {
+                id: 4,
+                name: "کاسه سرامیکی طرح توت‌فرنگی",
+                category: "plate",
+                price: 295000,
+                badge: "پرفروش",
+                image: "https://images.unsplash.com/photo-1584589167171-541ce45f1eea?auto=format&fit=crop&w=600&q=80",
+                size: "قطر ۱۴ سانتی‌متر",
+                desc: "کاسه مناسب صبحانه، گرانولا و سالاد میوه با طراحی برجسته و نقاشی توت‌فرنگی‌های ریز و فانتزی.",
+                colors: ["#E8B4B8", "#FDFBF7"]
+            },
+            {
+                id: 5,
+                name: "گلدان سرامیکی ابر سفید",
+                category: "decor",
+                price: 450000,
+                badge: "جدید",
+                image: "https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=600&q=80",
+                size: "ارتفاع ۱۸ سانتی‌متر",
+                desc: "گلدان دکوری با بافت مات و فرم ارگانیک الهام گرفته از ابرها. بسیار زیبا برای گل‌های خشک یا شاخه‌های تازه.",
+                colors: ["#FDFBF7", "#F5EDE4"]
+            },
+            {
+                id: 6,
+                name: "لیوان قهوه دست‌ساز طرح قلب",
+                category: "mug",
+                price: 340000,
+                badge: "جدید",
+                image: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80",
+                size: "۲۸۰ میلی‌لیتر",
+                desc: "لیوان بدون دسته یا با دسته کوچک با نقاشی یک قلب رزگلد در مرکز؛ هدیه‌ای صمیمی و دوست‌داشتنی.",
+                colors: ["#E8B4B8", "#EAE0D5"]
+            },
+            {
+                id: 7,
+                name: "بشقاب پاستا طرح گل‌بابونه",
+                category: "plate",
+                price: 490000,
+                badge: "پرفروش",
+                image: "https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?auto=format&fit=crop&w=600&q=80",
+                size: "قطر ۲۴ سانتی‌متر (گود)",
+                desc: "بشقاب گود و جادار مناسب پاستا، سوپ و سالاد با گل‌های بابونه نقاشی‌شده با قلم‌مو.",
+                colors: ["#FDFBF7", "#E6E0F0"]
+            },
+            {
+                id: 8,
+                name: "سینی پذیرایی موج‌دار کرم",
+                category: "set",
+                price: 580000,
+                badge: "موجودی محدود",
+                image: "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80",
+                size: "طول ۳۰ سانتی‌متر",
+                desc: "سینی سرامیکی موج‌دار بسیار شیک برای سرو شیرینی، ماکارون یا چیدمان اکسسوری و شمع‌های معطر.",
+                colors: ["#F5EDE4", "#E8B4B8"]
+            }
+        ];
+
+        // State
+        let cart = [];
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let activeModalProduct = null;
+        let modalQuantity = 1;
+
+        // Format Price to Persian Toman
+        const formatPrice = (num) => {
+            return num.toLocaleString('fa-IR') + ' تومان';
+        };
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = products.filter(p => {
+                const matchCat = currentFilter === 'all' || p.category === currentFilter;
+                const matchSearch = p.name.includes(currentSearch) || p.desc.includes(currentSearch);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => `
+                <article class="group bg-white rounded-3xl overflow-hidden border border-beige-dark/60 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-beige cursor-pointer" onclick="openModal(${p.id})">
+                        <img 
+                            src="${p.image}" 
+                            alt="${p.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/500x500/F5EDE4/3E322D?text=Ceramico'"
+                        >
+                        ${p.badge ? `
+                            <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-rose-dark text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                                ${p.badge}
+                            </span>
+                        ` : ''}
+                        <div class="absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity flex justify-center">
+                            <span class="bg-cream/95 text-cocoa text-xs font-medium px-4 py-1.5 rounded-full shadow-sm">
+                                مشاهده جزئیات
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-cocoa text-sm sm:text-base cursor-pointer hover:text-rose-dark transition" onclick="openModal(${p.id})">
+                                ${p.name}
+                            </h3>
+                            <p class="text-xs text-cocoa-light mt-1 line-clamp-1">${p.size}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-beige-dark/40">
+                            <span class="font-bold text-cocoa text-sm">${formatPrice(p.price)}</span>
+                            <button 
+                                onclick="addToCart(${p.id}, 1)" 
+                                class="w-9 h-9 rounded-full bg-rose-light text-rose-dark hover:bg-cocoa hover:text-cream flex items-center justify-center transition shadow-sm"
+                                aria-label="افزودن به سبد خرید"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-cocoa', 'text-cream');
+                    btn.classList.remove('bg-beige', 'text-cocoa-light');
+                } else {
+                    btn.classList.remove('bg-cocoa', 'text-cream');
+                    btn.classList.add('bg-beige', 'text-cocoa-light');
+                }
+            });
+            renderProducts();
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetFilters() {
+            currentSearch = '';
+            document.getElementById('searchInput').value = '';
+            filterProducts('all');
+        }
+
+        // Cart Logic
+        function addToCart(productId, qty = 1) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...product, qty });
+            }
+
+            updateCartUI();
+            showToast(`«${product.name}» به سبد خرید اضافه شد`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('cartCountBadge').textContent = totalItems.toLocaleString('fa-IR');
+            document.getElementById('drawerCartCount').textContent = totalItems.toLocaleString('fa-IR');
+            document.getElementById('cartTotalText').textContent = formatPrice(totalPrice);
+
+            const shippingEl = document.getElementById('shippingFeeText');
+            if (totalPrice >= 1000000) {
+                shippingEl.textContent = 'رایگان (هدیه Ceramico)';
+                shippingEl.classList.add('text-rose-dark');
+            } else if (totalPrice > 0) {
+                shippingEl.textContent = '۶۵,۰۰۰ تومان';
+                shippingEl.classList.remove('text-rose-dark');
+            } else {
+                shippingEl.textContent = 'رایگان بالای ۱ میلیون تومان';
+                shippingEl.classList.remove('text-rose-dark');
+            }
+
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="text-center py-12 text-cocoa-light">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-30"></i>
+                        <p class="text-sm font-medium">سبد خریدت فعلاً خالیه!</p>
+                        <p class="text-xs mt-1">چند تا ظرف دلبر انتخاب کن تا روزت قشنگ‌تر شه</p>
+                    </div>
+                `;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 bg-white p-3 rounded-2xl border border-beige-dark/60 shadow-sm">
+                        <img src="${item.image}" alt="${item.name}" class="w-18 h-18 w-20 h-20 rounded-xl object-cover bg-beige shrink-0">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-xs sm:text-sm font-bold text-cocoa">${item.name}</h4>
+                                <button onclick="removeFromCart(${item.id})" class="text-cocoa-light hover:text-rose-dark transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center bg-beige/70 rounded-full px-1.5 py-0.5">
+                                    <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-cocoa font-bold text-xs">-</button>
+                                    <span class="w-5 text-center text-xs font-bold">${item.qty.toLocaleString('fa-IR')}</span>
+                                    <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-cocoa font-bold text-xs">+</button>
+                                </div>
+                                <span class="text-xs font-bold text-rose-dark">${formatPrice(item.price * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Modal Logic
+        function openModal(productId) {
+            const p = products.find(i => i.id === productId);
+            if (!p) return;
+            activeModalProduct = p;
+            modalQuantity = 1;
+
+            document.getElementById('modalImage').src = p.image;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalPrice').textContent = formatPrice(p.price);
+            document.getElementById('modalDesc').textContent = p.desc;
+            document.getElementById('modalSize').textContent = p.size;
+            document.getElementById('modalBadge').textContent = p.badge || 'دست‌ساز';
+            document.getElementById('modalQtyVal').textContent = '1';
+
+            const colorBox = document.getElementById('modalColors');
+            colorBox.innerHTML = p.colors.map(c => `
+                <span class="w-4 h-4 rounded-full border border-cocoa/20 shadow-sm" style="background-color: ${c}"></span>
+            `).join('');
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        // Drawer Open/Close
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (open) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts();
+            updateCartUI();
+
+            // Filter button clicks
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => filterProducts(btn.dataset.filter));
+            });
+
+            // Cart Drawer Controls
+            document.getElementById('cartToggleBtn').addEventListener('click', () => toggleCart(true));
+            document.getElementById('closeCartBtn').addEventListener('click', () => toggleCart(false));
+            document.getElementById('cartOverlay').addEventListener('click', () => toggleCart(false));
+
+            // Search Toggle
+            const searchBar = document.getElementById('searchBar');
+            document.getElementById('searchToggleBtn').addEventListener('click', () => {
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) {
+                    document.getElementById('searchInput').focus();
+                }
+            });
+            document.getElementById('closeSearchBtn').addEventListener('click', () => {
+                searchBar.classList.add('hidden');
+                currentSearch = '';
+                document.getElementById('searchInput').value = '';
+                renderProducts();
+            });
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                currentSearch = e.target.value.trim();
+                renderProducts();
+            });
+
+            // Mobile Menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+            // Modal Controls
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('productModal').addEventListener('click', (e) => {
+                if (e.target.id === 'productModal') closeModal();
+            });
+            document.getElementById('modalQtyMinus').addEventListener('click', () => {
+                if (modalQuantity > 1) {
+                    modalQuantity--;
+                    document.getElementById('modalQtyVal').textContent = modalQuantity;
+                }
+            });
+            document.getElementById('modalQtyPlus').addEventListener('click', () => {
+                modalQuantity++;
+                document.getElementById('modalQtyVal').textContent = modalQuantity;
+            });
+            document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+                if (activeModalProduct) {
+                    addToCart(activeModalProduct.id, modalQuantity);
+                    closeModal();
+                }
+            });
+
+            // Checkout Simulation
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                if (cart.length === 0) return;
+                cart = [];
+                updateCartUI();
+                toggleCart(false);
+                showToast('سفارش تو با موفقیت ثبت شد! به‌زودی با عشق بسته‌بندی و ارسال می‌شه.');
+            });
+
+            // Newsletter Form
+            document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('newsletterSuccess').classList.remove('hidden');
+                document.getElementById('newsletterEmail').value = '';
+            });
+        });
+    </script>
+</body>
+</html>
